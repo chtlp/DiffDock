@@ -156,7 +156,7 @@ def main(args):
         df = pd.read_csv(args.protein_ligand_csv)
         complex_name_list = set_nones(df['complex_name'].tolist())
         protein_path_list = set_nones(df['protein_path'].tolist())
-        protein_sequence_list = set_nones(df['protein_sequence'].tolist())
+        protein_sequence_list = set_nones(df['protein_sequence'].tolist()) if 'protein_sequence' in df.columns else [None] * len(df)
         ligand_description_list = set_nones(df['ligand_description'].tolist())
     else:
         complex_name_list = [args.complex_name if args.complex_name else f"complex_0"]
@@ -299,7 +299,7 @@ def main(args):
                         visualization_list[batch_idx].write(os.path.join(write_dir, f'rank{rank+1}_reverseprocess.pdb'))
 
         except Exception as e:
-            logger.warning("Failed on", orig_complex_graph["name"], e)
+            logger.warning("Failed on %s: %s", orig_complex_graph["name"], e, exc_info=True)
             failures += 1
 
     result_msg = f"""
